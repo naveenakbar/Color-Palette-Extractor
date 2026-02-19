@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Color_palette</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+   <h1> Upload an Image to Extract Top 10 colors</h1>
+   <form method = "post" enctype="multipart/form-data">
+       <input type="file" name="file" accept="image/*" required>
+       <button type="submit">Extract Palette</button>
+   </form>
+
+           {% if colors %}
+           {% if image_file %}
+            <div class="image-preview">
+                <img src="{{ image_file }}" alt="Uploaded Image">
+
+                <form action="{{ url_for('delete_image') }}" method="post" style="margin-top:10px;" onsubmit="return  confirmDelete()">
+                <input type="hidden" name="filepath" value="static/{{ image_file }}">
+                <button type="submit" style="background-color: #ff6b6b; color: white;">Delete Image</button>
+                </form>
+
+            </div>
+            {% endif %}
+           <div class = "palette-grid">
+               {%for color in colors%}
+               <div class="color-card" style="background-color: {{color}}" onclick = "copyToClipboard('{{ color }}')">
+                   <span> {{ color }} </span>
+               </div>
+               {% endfor %}
+           </div>
+           {% endif %}
+
+<script src= "{{ url_for('static' , filename='index.js' ) }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,85 @@
+body {
+  min-height: 90vh;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* horizontal center */
+  background: linear-gradient(135deg, #e6f4ea, #cdeac0);
+  justify-content: center;
+  color: #333;
+}
+
+button {
+
+  height: 6vh;
+  width: 120px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: #C5D89D;
+  color: #57595B;   /* text color */
+  padding: 10px
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #57595B;
+  margin-bottom: 30px;
+}
+
+input[type="file"] {
+  padding: 10px;
+  border: 2px dashed #a8c3a0;
+  border-radius: 8px;
+  background-color: #f4fbf6;
+  cursor: pointer;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 80%;
+  max-width: 900px;    /* optional for control */
+  height: 60vh;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.color-card {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+.color-card:hover {
+  transform: scale(0.95);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.image-preview {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;  /* Stacks image and button vertically */
+  align-items: center;      /* Centers items horizontally */
+  gap: 15px;
+}
+
+.image-preview img {
+  max-width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+form {
+  display: flex;
+  align-items: center;
+  gap: 35px;   /* 👈 controls space between input & button */
+}
